@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo アプリ ハンズオン</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📝 Todo アプリ ハンズオン</h1>
+  </header>
+
+  <div class="container">
+    <!-- ===== ユーザーパネル ===== -->
+    <aside class="panel users-panel">
+      <h2>👤 ユーザー</h2>
+
+      <!-- ユーザー作成フォーム -->
+      <div class="user-form">
+        <form id="user-form">
+          <input
+            type="text"
+            id="user-name"
+            placeholder="名前（例: 田中 太郎）"
+            required
+          >
+          <input
+            type="email"
+            id="user-email"
+            placeholder="メールアドレス"
+            required
+          >
+          <button type="submit" class="btn-primary">
+            ＋ ユーザーを追加
+          </button>
+        </form>
+      </div>
+
+      <!-- ユーザー一覧 -->
+      <ul id="user-list" class="user-list"></ul>
+    </aside>
+
+    <!-- ===== Todoパネル ===== -->
+    <main class="panel todos-panel">
+      <!-- ユーザー未選択時 -->
+      <div id="empty-state" class="empty-state">
+        <p>👈 左からユーザーを選んでください</p>
+      </div>
+
+      <!-- ユーザー選択後 -->
+      <div id="todos-section" style="display: none;">
+        <h2>✅ <span id="selected-user-name"></span> の Todo</h2>
+
+        <!-- Todo作成フォーム -->
+        <form id="todo-form" class="todo-form">
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="新しいTodoを入力..."
+            required
+          >
+          <button type="submit" class="btn-add">追加</button>
+        </form>
+
+        <!-- Todo一覧 -->
+        <ul id="todo-list" class="todo-list"></ul>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
